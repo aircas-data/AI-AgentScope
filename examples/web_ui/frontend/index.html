@@ -6,12 +6,8 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>AgentScope</title>
 		<script>
-			// Applied before the first paint, so the theme never flashes.
-			const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
-			const applyTheme = () =>
-				document.documentElement.classList.toggle('dark', darkQuery.matches);
-			applyTheme();
-			darkQuery.addEventListener('change', applyTheme);
+			// Force Aircas dark theme for shell iframe embed — no light flash.
+			document.documentElement.classList.add('dark');
 		</script>
 	</head>
 	<body>

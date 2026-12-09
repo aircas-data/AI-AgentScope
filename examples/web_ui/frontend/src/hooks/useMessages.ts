@@ -775,7 +775,8 @@ export function useMessages(
 					eventCursor,
 					undefined,
 					{
-						silent: reconnecting,
+						// Older backends may lack /stream; avoid toast spam on enter.
+						silent: true,
 						onHistoryStatus: (status) => {
 							if (controller.signal.aborted) return;
 							if (status === 'pending') waitingForCheckpoint = eventCursor;

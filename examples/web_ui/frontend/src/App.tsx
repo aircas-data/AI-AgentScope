@@ -68,8 +68,38 @@ const router = createBrowserRouter([
 	{ path: '/setup', element: <SetupPageRoute />, errorElement: <RouteError /> },
 ]);
 
+/**
+ * 外壳嵌入时可带：
+ * - ?user=domain_1 → localStorage.username（X-User-ID）
+ * - ?server=http://host:8000 → localStorage.server_url（后端 API）
+ * 两边都有则跳过 Setup，真正免登录。
+ */
+function applyEmbedConfigFromQuery() {
+	try {
+		const params = new URLSearchParams(window.location.search);
+		const user = (params.get('user') || '').trim();
+		const server = (
+			params.get('server') ||
+			params.get('server_url') ||
+			''
+		)
+			.trim()
+			.replace(/\/+$/, '');
+		if (user) {
+			localStorage.setItem('username', user);
+		}
+		if (server) {
+			localStorage.setItem('server_url', server);
+		}
+	} catch {
+		// ignore
+	}
+}
+
 function App() {
 	const { t } = useTranslation();
+	// 先吃 URL 上的 user / server，再判断是否已配过 server_url
+	applyEmbedConfigFromQuery();
 	const [setupComplete, setSetupComplete] = useState(() => !!localStorage.getItem('server_url'));
 	const tours = useMemo(() => [buildChatTour(t)], [t]);
 	useEffect(subscribeToVoiceProfileChanges, []);

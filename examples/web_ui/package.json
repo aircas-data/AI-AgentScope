@@ -2,21 +2,26 @@
 	"name": "agentscope-web-ui",
 	"version": "1.0.0",
 	"private": true,
+	"workspaces": [
+		"frontend",
+		"backend"
+	],
 	"scripts": {
-		"dev:frontend": "pnpm --filter frontend dev",
-		"dev:backend": "pnpm --filter backend dev",
-		"dev": "concurrently \"pnpm dev:frontend\" \"pnpm dev:backend\"",
-		"build:frontend": "pnpm --filter frontend build",
-		"build:backend": "pnpm --filter backend build",
-		"build": "pnpm build:frontend && pnpm build:backend",
-		"format": "prettier --write . && pnpm --filter frontend lint:fix",
-		"format:check": "prettier --check . && pnpm --filter frontend lint",
-		"prepare": "husky"
+		"dev:frontend": "npm run dev -w frontend",
+		"dev:backend": "npm run dev -w backend",
+		"dev": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\"",
+		"build:frontend": "npm run build -w frontend",
+		"build:backend": "npm run build -w backend",
+		"build": "npm run build:frontend && npm run build:backend",
+		"format": "prettier --write . && npm run lint:fix -w frontend",
+		"format:check": "prettier --check . && npm run lint -w frontend",
+		"prepare": "node -e \"try{require('child_process').execSync('husky',{stdio:'inherit'})}catch(e){}\"",
+		"postinstall": "patch-package"
 	},
 	"lint-staged": {
 		"frontend/**/*.{ts,tsx}": [
 			"prettier --write",
-			"cd frontend && pnpm eslint --fix"
+			"eslint --fix"
 		],
 		"backend/**/*.{ts,js}": [
 			"prettier --write"
@@ -31,6 +36,7 @@
 		"eslint-plugin-prettier": "^5.5.5",
 		"husky": "^9.1.7",
 		"lint-staged": "^17.0.5",
+		"patch-package": "^8.0.0",
 		"prettier": "^3.8.3"
 	}
 }

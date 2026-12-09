@@ -96,9 +96,9 @@ export const SetupPage = ({ onComplete, className }: Props) => {
 	};
 
 	return (
-		<div className="flex items-center justify-center h-full">
+		<div className="flex items-center justify-center h-full min-h-screen bg-canvas text-foreground">
 			<div className={cn('flex flex-col gap-6 w-full max-w-sm', className)}>
-				<Card>
+				<Card className="border-border bg-card shadow-panel">
 					<CardHeader>
 						<CardTitle>{t('setup.title')}</CardTitle>
 						<CardDescription>{t('setup.description')}</CardDescription>
